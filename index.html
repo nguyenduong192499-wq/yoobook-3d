@@ -29,12 +29,14 @@
         <a href="#virtual-lab">Thí nghiệm ảo</a>
         <a href="#teacher-lms">Góc Giáo viên</a>
         <a href="#pricing">Bảng giá</a>
+        <a href="https://studio-sieu-cap-vip-pro.vercel.app/studio" target="_blank" rel="noopener noreferrer" class="nav-eco-link">Studio AI ↗</a>
       </nav>
 
       <div class="header-actions">
         <button type="button" id="theme-toggle" class="btn btn-secondary btn-icon" aria-label="Chuyển chế độ Sáng/Tối" title="Chuyển chế độ Sáng/Tối">
           <span id="theme-icon" aria-hidden="true">🌙</span>
         </button>
+        <a href="https://studio-sieu-cap-vip-pro.vercel.app/topup?source=yoobook3d" target="_blank" rel="noopener noreferrer" class="btn btn-secondary hide-xs">Nạp Xu VietQR</a>
         <button type="button" id="open-auth-btn" class="btn btn-secondary">Đăng nhập</button>
         <a href="#studio-3d" class="btn btn-primary hide-xs">Khám phá 3D</a>
       </div>
@@ -372,12 +374,39 @@
       </div>
     </section>
 
+    <!-- Ecosystem Cross-Link: Studio Siêu Cấp VIP Pro -->
+    <section id="ecosystem" class="container section-block">
+      <div class="surface-card eco-banner">
+        <div class="eco-copy stack-sm">
+          <p class="eyebrow m-0">Cùng hệ sinh thái · Dùng chung cổng Nạp Xu VietQR SePay 3 giây</p>
+          <h2 class="eco-title">Studio Siêu Cấp VIP Pro — Bàn Làm Việc Ảnh AI</h2>
+          <p class="muted-text m-0">
+            Tạo <strong>Ảnh Thẻ VIP 300 DPI</strong> cho học sinh/giáo viên, <strong>Phục chế ảnh cũ siêu nét</strong>, <strong>Áo dài &amp; Bối cảnh Tết</strong> và <strong>Thử đồ ảo Shop AI</strong>. Đăng nhập nhận ngay <strong>+3 Xu miễn phí</strong>, hoàn Xu 100% nếu lỗi.
+          </p>
+          <div class="eco-tags">
+            <span class="meta-badge">Ảnh Thẻ VIP 300 DPI</span>
+            <span class="meta-badge">Phục chế ảnh cũ 2K</span>
+            <span class="meta-badge">Thử đồ ảo &amp; Áo dài Tết</span>
+            <span class="meta-badge">VietQR SePay tự động 3s</span>
+          </div>
+        </div>
+        <div class="eco-actions">
+          <a href="https://studio-sieu-cap-vip-pro.vercel.app/studio?source=yoobook3d" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
+            Mở Studio AI (+3 Xu) ↗
+          </a>
+          <a href="https://studio-sieu-cap-vip-pro.vercel.app/topup?source=yoobook3d" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg">
+            Nạp Xu VietQR SePay ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- Pricing -->
     <section id="pricing" class="container section-block">
       <div class="section-head">
         <div>
           <h2>Gói nâng cấp Giáo viên &amp; Học sinh</h2>
-          <p class="section-sub">Linh hoạt theo tháng, hỗ trợ đầy đủ Web, iPad, Android và không gian XR.</p>
+          <p class="section-sub">Thanh toán linh hoạt qua cổng <strong>Nạp Xu VietQR SePay tự động 3 giây</strong> — hỗ trợ Web, iPad, Android &amp; XR.</p>
         </div>
         <div class="segmented" role="group" aria-label="Chọn đối tượng bảng giá">
           <button type="button" id="price-teacher-btn" aria-pressed="true" class="seg-btn active">Gói Giáo viên</button>
@@ -392,14 +421,15 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <div class="brand-name">YooBook 3D · EduVerse Platform</div>
-        <p class="muted-xs mt-1">Nền tảng học liệu số 3D/XR &amp; thí nghiệm ảo dành cho giáo viên, học sinh và phụ huynh Việt Nam.</p>
+        <div class="brand-name">YooBook 3D × Studio Siêu Cấp VIP Pro</div>
+        <p class="muted-xs mt-1">Hệ sinh thái học liệu số 3D/XR &amp; Studio Ảnh AI tích hợp thanh toán VietQR SePay 24/7.</p>
       </div>
       <div class="footer-links">
         <a href="#studio-3d">Phòng học 3D</a>
         <a href="#library">Kho học liệu</a>
-        <a href="#virtual-lab">Thí nghiệm ảo</a>
-        <a href="#teacher-lms">LMS Giáo viên</a>
+        <a href="https://studio-sieu-cap-vip-pro.vercel.app/studio" target="_blank" rel="noopener noreferrer">Studio AI ↗</a>
+        <a href="https://studio-sieu-cap-vip-pro.vercel.app/topup" target="_blank" rel="noopener noreferrer">Nạp Xu VietQR ↗</a>
+        <a href="https://studio-sieu-cap-vip-pro.vercel.app/terms" target="_blank" rel="noopener noreferrer">Điều khoản &amp; Hoàn Xu ↗</a>
       </div>
     </div>
   </footer>
@@ -433,6 +463,45 @@
           <button type="submit" value="confirm" class="btn btn-primary">Tiếp tục</button>
         </div>
       </form>
+    </div>
+  </dialog>
+
+  <!-- SePay VietQR Checkout Modal -->
+  <dialog id="checkout-dialog" closedby="any" aria-labelledby="checkout-dialog-title">
+    <div class="dialog-body stack-md">
+      <div class="dialog-head">
+        <div>
+          <h1 id="checkout-dialog-title" class="dialog-title">Thanh toán qua VietQR SePay</h1>
+          <p class="muted-xs mt-1">Tự động cộng Xu &amp; kích hoạt gói trong 3 giây (hỗ trợ mọi ngân hàng &amp; MoMo).</p>
+        </div>
+        <button type="button" data-close-dialog class="btn-close" aria-label="Đóng hộp thoại">✕</button>
+      </div>
+
+      <div class="selected-part-box stack-sm">
+        <div class="row-between">
+          <span class="muted-xs">Gói đã chọn</span>
+          <strong id="checkout-plan-name" class="fw-600">Student Pro</strong>
+        </div>
+        <div class="row-between">
+          <span class="muted-xs">Số tiền thanh toán</span>
+          <strong id="checkout-plan-price" class="mono-primary">199.000đ/tháng</strong>
+        </div>
+        <div class="row-between">
+          <span class="muted-xs">Cổng thanh toán</span>
+          <span class="status-ok">VietQR SePay 24/7</span>
+        </div>
+      </div>
+
+      <p class="muted-xs">
+        Bấm nút bên dưới để mở trang <strong>Nạp Xu VietQR</strong> tại <em>studio-sieu-cap-vip-pro.vercel.app/topup</em>. Hoàn Xu 100% tự động nếu phát sinh lỗi hệ thống.
+      </p>
+
+      <div class="dialog-actions">
+        <button type="button" data-close-dialog class="btn btn-secondary">Đóng</button>
+        <a id="checkout-topup-link" href="https://studio-sieu-cap-vip-pro.vercel.app/topup?source=yoobook3d" target="_blank" rel="noopener noreferrer" class="btn btn-primary" autofocus>
+          Mở cổng Nạp Xu VietQR SePay ↗
+        </a>
+      </div>
     </div>
   </dialog>
 

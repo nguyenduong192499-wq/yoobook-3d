@@ -1360,11 +1360,29 @@
   const priceTeacherBtn = document.getElementById('price-teacher-btn');
   const priceStudentBtn = document.getElementById('price-student-btn');
 
+  const checkoutDialog = document.getElementById('checkout-dialog');
+  const checkoutPlanName = document.getElementById('checkout-plan-name');
+  const checkoutPlanPrice = document.getElementById('checkout-plan-price');
+  const checkoutTopupLink = document.getElementById('checkout-topup-link');
+
+  function openCheckout(plan) {
+    if (plan.price === '0đ') {
+      authDialog.showModal();
+      return;
+    }
+    const slug = plan.name.toLowerCase().replace(/\s+/g, '-');
+    checkoutPlanName.textContent = plan.name;
+    checkoutPlanPrice.textContent = plan.price + plan.period;
+    checkoutTopupLink.href = `https://studio-sieu-cap-vip-pro.vercel.app/topup?source=yoobook3d&plan=${encodeURIComponent(slug)}`;
+    checkoutDialog.showModal();
+  }
+
   function renderPricing() {
     priceGrid.innerHTML = '';
     PLANS[priceMode].forEach(p => {
       const card = document.createElement('div');
       card.className = 'surface-card price-card';
+      const isFree = p.price === '0đ';
       card.innerHTML = `
         <div class="stack-sm">
           <div class="row-between">
@@ -1374,9 +1392,11 @@
           <div><span class="price-val">${p.price}</span> <span class="muted-xs">${p.period}</span></div>
           <ul class="price-list">${p.features.map(f => `<li>${f}</li>`).join('')}</ul>
         </div>
-        <button type="button" class="btn ${p.highlight ? 'btn-primary' : 'btn-secondary'} btn-full choose-plan-btn">Chọn gói này</button>
+        <button type="button" class="btn ${p.highlight ? 'btn-primary' : 'btn-secondary'} btn-full choose-plan-btn">
+          ${isFree ? 'Bắt đầu miễn phí' : 'Thanh toán VietQR SePay'}
+        </button>
       `;
-      card.querySelector('.choose-plan-btn').addEventListener('click', () => authDialog.showModal());
+      card.querySelector('.choose-plan-btn').addEventListener('click', () => openCheckout(p));
       priceGrid.appendChild(card);
     });
   }

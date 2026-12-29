@@ -1207,3 +1207,44 @@ dialog::backdrop {
 .mb-1 { margin-bottom: 4px; }
 .mt-1 { margin-top: 4px; }
 .m-0 { margin: 0; }
+
+/* Ecosystem Cross-Link Banner */
+.nav-eco-link {
+  color: var(--primary) !important;
+  font-weight: 600 !important;
+}
+
+.eco-banner {
+  padding: 26px;
+  display: grid;
+  gap: 20px;
+  align-items: center;
+  background: var(--surface);
+}
+
+@media (min-width: 900px) {
+  .eco-banner {
+    grid-template-columns: 1fr auto;
+    padding: 30px 32px;
+  }
+}
+
+.eco-title {
+  margin: 0;
+  font-size: 21px;
+  letter-spacing: -0.02em;
+}
+
+.eco-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.eco-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
