@@ -348,6 +348,46 @@ body {
   overflow: hidden;
 }
 
+.studio-level-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 18px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.level-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.level-btn {
+  min-block-size: 30px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.level-btn:hover {
+  color: var(--fg);
+}
+
+.level-btn.active {
+  background: var(--primary);
+  color: var(--primary-fg);
+  border-color: var(--primary);
+}
+
 .studio-header {
   display: flex;
   flex-wrap: wrap;

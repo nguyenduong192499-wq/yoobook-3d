@@ -78,14 +78,16 @@
     <!-- 3D Studio -->
     <section id="studio-3d" class="container section-block">
       <div class="surface-card studio-shell">
-        <div class="studio-header">
-          <div role="tablist" aria-label="Chọn mô hình 3D tương tác" class="tablist">
-            <button type="button" role="tab" id="tab-solar" aria-selected="true" data-model="solar">Hệ Mặt Trời</button>
-            <button type="button" role="tab" id="tab-cell" aria-selected="false" data-model="cell">Tế bào Động vật</button>
-            <button type="button" role="tab" id="tab-molecule" aria-selected="false" data-model="molecule">Cấu trúc Phân tử</button>
-            <button type="button" role="tab" id="tab-heart" aria-selected="false" data-model="heart">Hệ Tuần Hoàn (Tim)</button>
+        <div class="studio-level-row">
+          <div class="level-bar" role="group" aria-label="Lọc mô hình theo cấp học">
+            <button type="button" data-level="all" aria-pressed="true" class="level-btn active">Tất cả (12)</button>
+            <button type="button" data-level="THCS" aria-pressed="false" class="level-btn">Cấp 2 · THCS (6)</button>
+            <button type="button" data-level="THPT" aria-pressed="false" class="level-btn">Cấp 3 · THPT (6)</button>
           </div>
-          <span id="model-meta-badge" class="meta-badge">KHTN 6 · Thiên văn</span>
+          <span id="model-meta-badge" class="meta-badge">Cấp 2 · KHTN 6 · Thiên văn</span>
+        </div>
+        <div class="studio-header">
+          <div id="model-tablist" role="tablist" aria-label="Chọn mô hình 3D tương tác" class="tablist"></div>
         </div>
 
         <div class="studio-grid">
@@ -468,6 +470,7 @@
     </div>
   </dialog>
 
+  <script src="./models-data.js" defer></script>
   <script src="./app.js" defer></script>
 </body>
 </html>

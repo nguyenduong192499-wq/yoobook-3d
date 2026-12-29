@@ -1,6 +1,9 @@
 (() => {
   'use strict';
 
+  const MODELS = window.YOOBOOK_MODELS;
+  if (!MODELS) return;
+
   // ============================================================
   // 1. Theme Toggle & Live Region Announcer
   // ============================================================
@@ -82,108 +85,13 @@
   });
 
   // ============================================================
-  // 3. 3D Models Data
-  // ============================================================
-  const MODELS = {
-    solar: {
-      title: 'Hệ Mặt Trời (Solar System)',
-      meta: 'KHTN 6 · Thiên văn học',
-      desc: 'Quan sát 8 hành tinh quay quanh Mặt Trời theo quỹ đạo elip, so sánh khoảng cách và vành đai Sao Thổ trong không gian 3D.',
-      parts: [
-        { name: 'Mặt Trời', info: 'Ngôi sao trung tâm chiếm 99,86% tổng khối lượng Hệ Mặt Trời, phát sáng nhờ phản ứng nhiệt hạch chuyển hóa Hydro thành Heli.', cam: { rx: 0.35, ry: 0.2, zoom: 1.35 } },
-        { name: 'Trái Đất & Mặt Trăng', info: 'Hành tinh thứ 3 tính từ Mặt Trời, duy nhất có nước lỏng ổn định trên bề mặt và bầu khí quyển giàu oxy nuôi dưỡng sự sống.', cam: { rx: 0.45, ry: 1.1, zoom: 1.2 } },
-        { name: 'Sao Hỏa', info: 'Hành tinh Đỏ với bề mặt giàu oxit sắt, có ngọn núi lửa Olympus Mons cao nhất Hệ Mặt Trời (~21,9 km).', cam: { rx: 0.38, ry: 2.1, zoom: 1.1 } },
-        { name: 'Sao Mộc', info: 'Hành tinh khí khổng lồ lớn nhất Hệ Mặt Trời, nổi bật với Vết Đỏ Lớn — cơn bão tồn tại hàng trăm năm.', cam: { rx: 0.32, ry: 3.4, zoom: 1.0 } },
-        { name: 'Sao Thổ & Vành đai', info: 'Sở hữu hệ thống vành đai băng và đá rộng lớn, dễ quan sát nhất trong Hệ Mặt Trời.', cam: { rx: 0.55, ry: 4.8, zoom: 0.95 } }
-      ],
-      aiSuggestions: ['Tại sao các hành tinh quay quanh Mặt Trời?', 'Vành đai Sao Thổ cấu tạo từ gì?', 'Trái Đất cách Mặt Trời bao xa?'],
-      aiAnswers: {
-        'quay': 'Các hành tinh quay quanh Mặt Trời nhờ lực hấp dẫn cực lớn của Mặt Trời kết hợp với vận tốc chuyển động quán tính ban đầu, tạo nên quỹ đạo elip ổn định.',
-        'vành đai': 'Vành đai Sao Thổ được cấu tạo từ hàng tỷ mảnh băng nước tinh khiết, bụi và đá vũ trụ có kích thước từ hạt cát đến cả tòa nhà.',
-        'trái đất': 'Trái Đất cách Mặt Trời trung bình khoảng 149,6 triệu km (1 AU). Ánh sáng từ Mặt Trời mất khoảng 8 phút 20 giây để tới Trái Đất.',
-        'default': 'Lực hấp dẫn của Mặt Trời giữ 8 hành tinh chuyển động trên quỹ đạo. Bạn có thể kéo thanh Tách lớp 3D để giãn rộng khoảng cách quỹ đạo hoặc chạm từng điểm số!'
-      },
-      quiz: [
-        { q: 'Hành tinh nào có hệ thống vành đai băng nổi bật nhất?', opts: ['Sao Hỏa', 'Sao Thổ', 'Sao Kim'], ans: 1, exp: 'Sao Thổ nổi tiếng với hệ thống vành đai băng và đá rộng lớn nhất.' },
-        { q: 'Mặt Trời chiếm khoảng bao nhiêu phần trăm khối lượng Hệ Mặt Trời?', opts: ['Khoảng 50%', 'Khoảng 75%', 'Khoảng 99,86%'], ans: 2, exp: 'Mặt Trời chiếm tới 99,86% tổng khối lượng toàn Hệ Mặt Trời.' }
-      ]
-    },
-    cell: {
-      title: 'Tế bào Động vật (Animal Cell)',
-      meta: 'KHTN 6 & 8 · Sinh học tế bào',
-      desc: 'Kéo thanh Tách lớp 3D để mổ xẻ màng sinh chất và quan sát nhân tế bào, ty thể, bộ máy Golgi và lưới nội chất bên trong.',
-      parts: [
-        { name: 'Nhân tế bào (Nucleus)', info: 'Trung tâm điều khiển mọi hoạt động sống của tế bào, chứa vật chất di truyền ADN quyết định tính trạng sinh vật.', cam: { rx: 0.25, ry: 0.4, zoom: 1.3 } },
-        { name: 'Ty thể (Mitochondria)', info: '"Nhà máy năng lượng" của tế bào, thực hiện hô hấp tế bào để tạo ra ATP cung cấp năng lượng cho mọi hoạt động.', cam: { rx: 0.4, ry: 1.8, zoom: 1.2 } },
-        { name: 'Màng sinh chất', info: 'Lớp màng kép phospholipid bao bọc tế bào, kiểm soát sự trao đổi chất có chọn lọc giữa tế bào và môi trường.', cam: { rx: 0.3, ry: 2.9, zoom: 1.0 } },
-        { name: 'Bộ máy Golgi', info: 'Đóng gói, phân loại và vận chuyển protein, lipid đến đúng vị trí trong hoặc ngoài tế bào.', cam: { rx: 0.5, ry: 4.1, zoom: 1.2 } },
-        { name: 'Lưới nội chất', info: 'Mạng lưới ống màng tổng hợp protein (lưới nội chất hạt) và lipid (lưới nội chất trơn).', cam: { rx: 0.2, ry: 5.2, zoom: 1.15 } }
-      ],
-      aiSuggestions: ['Chức năng của Ty thể là gì?', 'Tế bào động vật khác tế bào thực vật thế nào?', 'Nhân tế bào chứa gì?'],
-      aiAnswers: {
-        'ty thể': 'Ty thể là "nhà máy năng lượng" của tế bào vì nó phân giải glucose trong hô hấp tế bào để tổng hợp phân tử ATP.',
-        'thực vật': 'Tế bào động vật KHÔNG có thành tế bào cellulose, không có lục lạp và thường không có không bào trung tâm lớn như tế bào thực vật.',
-        'nhân': 'Nhân tế bào chứa nhiễm sắc thể (ADN) mang thông tin di truyền và nhân con giúp tổng hợp ribosome.',
-        'default': 'Tế bào động vật là tế bào nhân thực gồm màng sinh chất, tế bào chất với nhiều bào quan và nhân có màng bao bọc.'
-      },
-      quiz: [
-        { q: 'Bào quan nào được mệnh danh là "nhà máy năng lượng" của tế bào?', opts: ['Bộ máy Golgi', 'Ty thể', 'Màng sinh chất'], ans: 1, exp: 'Ty thể sản xuất năng lượng ATP qua quá trình hô hấp tế bào.' },
-        { q: 'Thành phần nào KHÔNG có ở tế bào động vật?', opts: ['Nhân tế bào', 'Ty thể', 'Lục lạp'], ans: 2, exp: 'Lục lạp chỉ có ở tế bào thực vật và một số sinh vật quang hợp.' }
-      ]
-    },
-    molecule: {
-      title: 'Cấu trúc Tinh thể & Phân tử (CH₄)',
-      meta: 'KHTN 7 & 8 · Hóa học',
-      desc: 'Mô hình tứ diện không gian của phân tử Metan (CH₄) kết nối liên kết cộng hóa trị với góc liên kết chuẩn 109,5°.',
-      parts: [
-        { name: 'Nguyên tử Cacbon (C)', info: 'Nằm ở tâm tứ diện với 4 electron hóa trị lớp ngoài cùng, tạo 4 liên kết cộng hóa trị bền vững.', cam: { rx: 0.35, ry: 0.5, zoom: 1.3 } },
-        { name: 'Nguyên tử Hydro (H)', info: '4 nguyên tử Hydro phân bố đều tại 4 đỉnh hình tứ diện đều để giảm thiểu lực đẩy giữa các cặp electron.', cam: { rx: 0.5, ry: 1.9, zoom: 1.15 } },
-        { name: 'Liên kết cộng hóa trị σ', info: 'Được hình thành do sự dùng chung cặp electron giữa nguyên tử C và H, góc liên kết H–C–H bằng 109,5°.', cam: { rx: 0.25, ry: 3.1, zoom: 1.25 } },
-        { name: 'Lớp vỏ Electron hóa trị', info: 'Đám mây xác suất electron bao quanh phân tử, quyết định tính phân cực và tương tác liên phân tử.', cam: { rx: 0.6, ry: 4.5, zoom: 1.0 } }
-      ],
-      aiSuggestions: ['Vì sao góc liên kết là 109,5°?', 'Liên kết cộng hóa trị là gì?', 'Phân tử CH₄ có phân cực không?'],
-      aiAnswers: {
-        '109': 'Do 4 cặp electron liên kết đẩy nhau mạnh nhất có thể trong không gian 3 chiều, chúng sắp xếp thành hình tứ diện đều với góc 109,5°.',
-        'cộng hóa trị': 'Liên kết cộng hóa trị là liên kết hóa học hình thành giữa hai nguyên tử bằng một hay nhiều cặp electron dùng chung.',
-        'phân cực': 'Phân tử CH₄ có cấu trúc tứ diện đối xứng hoàn toàn nên các mômen lưỡng cực triệt tiêu nhau — phân tử không phân cực.',
-        'default': 'Mô hình 3D giúp bạn hình dung rõ hình học phân tử trong không gian 3 chiều thay vì hình vẽ phẳng 2D.'
-      },
-      quiz: [
-        { q: 'Góc liên kết H–C–H trong phân tử Metan (CH₄) bằng bao nhiêu?', opts: ['90°', '109,5°', '180°'], ans: 1, exp: 'Cấu trúc tứ diện đều có góc liên kết chuẩn là 109,5°.' },
-        { q: 'Nguyên tử Cacbon tạo bao nhiêu liên kết cộng hóa trị trong CH₄?', opts: ['2', '3', '4'], ans: 2, exp: 'Cacbon có hóa trị IV nên tạo 4 liên kết đơn với 4 nguyên tử Hydro.' }
-      ]
-    },
-    heart: {
-      title: 'Hệ Tuần Hoàn — Tim Người 3D',
-      meta: 'KHTN 8 · Sinh học cơ thể người',
-      desc: 'Quan sát cấu trúc 4 ngăn tim đập theo nhịp sinh học và dòng máu giàu oxy (đỏ) / nghèo oxy (xanh) lưu thông liên tục.',
-      parts: [
-        { name: 'Tâm thất trái', info: 'Ngăn tim có thành cơ dày nhất, co bóp đẩy máu giàu oxy vào động mạch chủ đi nuôi toàn bộ cơ thể.', cam: { rx: 0.2, ry: 0.4, zoom: 1.2 } },
-        { name: 'Tâm nhĩ trái', info: 'Tiếp nhận máu giàu oxy từ phổi trở về qua 4 tĩnh mạch phổi rồi đẩy xuống tâm thất trái.', cam: { rx: 0.35, ry: 1.4, zoom: 1.25 } },
-        { name: 'Tâm thất phải', info: 'Co bóp đẩy máu nghèo oxy lên động mạch phổi để trao đổi khí tại phổi.', cam: { rx: 0.25, ry: -0.9, zoom: 1.2 } },
-        { name: 'Động mạch chủ (Aorta)', info: 'Động mạch lớn nhất cơ thể, dẫn máu giàu oxy áp suất cao từ tâm thất trái phân nhánh đến mọi cơ quan.', cam: { rx: 0.5, ry: 0.2, zoom: 1.1 } }
-      ],
-      aiSuggestions: ['Vì sao thành tâm thất trái dày nhất?', 'Tim người có mấy ngăn?', 'Máu đỏ tươi và đỏ thẫm khác nhau thế nào?'],
-      aiAnswers: {
-        'dày': 'Tâm thất trái phải tạo áp lực lớn nhất để bơm máu đi qua vòng tuần hoàn lớn tới tận đầu và các chi, nên thành cơ dày gấp 3 lần tâm thất phải.',
-        'ngăn': 'Tim người gồm 4 ngăn: 2 tâm nhĩ ở trên (trái, phải) nhận máu về và 2 tâm thất ở dưới (trái, phải) bơm máu đi.',
-        'máu': 'Máu giàu oxy (đỏ tươi) đi từ phổi qua nửa tim trái nuôi cơ thể; máu giàu CO₂ (đỏ thẫm) trở về nửa tim phải để lên phổi trao đổi khí.',
-        'default': 'Mô hình tim 3D đập theo nhịp sinh học. Hãy bật chế độ X-Quang hoặc Tách lớp để xem rõ 4 ngăn tim!'
-      },
-      quiz: [
-        { q: 'Ngăn tim nào có thành cơ dày nhất?', opts: ['Tâm nhĩ phải', 'Tâm thất phải', 'Tâm thất trái'], ans: 2, exp: 'Tâm thất trái bơm máu đi toàn cơ thể nên có thành cơ dày nhất.' },
-        { q: 'Máu giàu oxy từ phổi trở về ngăn nào của tim đầu tiên?', opts: ['Tâm nhĩ trái', 'Tâm nhĩ phải', 'Tâm thất phải'], ans: 0, exp: 'Tĩnh mạch phổi dẫn máu giàu oxy đổ trực tiếp vào tâm nhĩ trái.' }
-      ]
-    }
-  };
-
-  // ============================================================
-  // 4. Custom HTML5 Canvas 3D Engine
+  // 3. Custom HTML5 Canvas 3D Engine (12 THCS & THPT Models)
   // ============================================================
   const canvas = document.getElementById('stage3d');
   const ctx = canvas.getContext('2d');
 
   let activeModel = 'solar';
+  let activeLevel = 'all';
   let rotX = 0.42;
   let rotY = 0.5;
   let velX = 0;
@@ -230,7 +138,7 @@
     ctx.globalAlpha = alpha;
     if (xray) {
       ctx.strokeStyle = baseColor;
-      ctx.lineWidth = 1.4;
+      ctx.lineWidth = 1.3;
       ctx.beginPath();
       ctx.arc(sx, sy, r, 0, Math.PI * 2);
       ctx.stroke();
@@ -251,16 +159,36 @@
     ctx.restore();
   }
 
-  function draw3DOrbit(radius, w, h, color) {
+  function draw3DOrbit(radius, w, h, color, tiltX = 0, tiltZ = 0, offsetY = 0) {
     ctx.save();
     ctx.strokeStyle = color;
-    ctx.lineWidth = 1;
+    ctx.lineWidth = 1.2;
     ctx.beginPath();
     for (let i = 0; i <= 64; i++) {
       const a = (i / 64) * Math.PI * 2;
-      const p = project(Math.cos(a) * radius, 0, Math.sin(a) * radius, w, h);
+      let x = Math.cos(a) * radius;
+      let y = 0;
+      let z = Math.sin(a) * radius;
+      // Tilt around X then Z
+      const y1 = y * Math.cos(tiltX) - z * Math.sin(tiltX);
+      const z1 = y * Math.sin(tiltX) + z * Math.cos(tiltX);
+      const x2 = x * Math.cos(tiltZ) - y1 * Math.sin(tiltZ);
+      const y2 = x * Math.sin(tiltZ) + y1 * Math.cos(tiltZ) + offsetY;
+      const p = project(x2, y2, z1, w, h);
       if (i === 0) ctx.moveTo(p.sx, p.sy); else ctx.lineTo(p.sx, p.sy);
     }
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawBond(p1, p2, width, color) {
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = Math.max(1.5, width);
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(p1.sx, p1.sy);
+    ctx.lineTo(p2.sx, p2.sy);
     ctx.stroke();
     ctx.restore();
   }
@@ -287,6 +215,7 @@
     const hotspots = [];
     const exp = explode / 100;
 
+    // 1. SOLAR SYSTEM (THCS)
     if (activeModel === 'solar') {
       ctx.save();
       ctx.fillStyle = theme.isDark ? 'rgba(255,255,255,0.22)' : 'rgba(15,23,42,0.12)';
@@ -301,7 +230,6 @@
         { r: 164, size: 15, speed: 0.36, color: '#d97706', hi: '#fde68a', partIdx: 3 },
         { r: 204, size: 12.5, speed: 0.25, color: '#eab308', hi: '#fef9c3', partIdx: 4, rings: true }
       ];
-
       const orbitColor = theme.isDark ? 'rgba(255,255,255,0.14)' : 'rgba(15,23,42,0.12)';
       planets.forEach(pl => draw3DOrbit(pl.r * (1 + exp * 0.45), w, h, orbitColor));
 
@@ -326,11 +254,8 @@
       planets.forEach((pl, i) => {
         const rad = pl.r * (1 + exp * 0.45);
         const ang = time * pl.speed + i * 1.15;
-        const px = Math.cos(ang) * rad;
-        const pz = Math.sin(ang) * rad;
-        const py = exp * (i % 2 === 0 ? -18 : 18);
+        const px = Math.cos(ang) * rad, pz = Math.sin(ang) * rad, py = exp * (i % 2 === 0 ? -18 : 18);
         const p = project(px, py, pz, w, h);
-
         items.push({
           z: p.z,
           draw: () => {
@@ -352,6 +277,37 @@
         });
         if (pl.partIdx >= 0) hotspots.push({ idx: pl.partIdx, sx: p.sx, sy: p.sy - (pl.size + 10) * p.scale, z: p.z });
       });
+
+    // 2. EARTH GEOLOGICAL LAYERS (THCS)
+    } else if (activeModel === 'earth') {
+      const layers = [
+        { r: 108, dx: -110 * exp, color: '#2563eb', hi: '#93c5fd', alpha: exp > 0.05 ? 0.85 : 0.42, partIdx: 3, crust: true },
+        { r: 84, dx: -36 * exp, color: '#ea580c', hi: '#fdba74', alpha: exp > 0.05 ? 0.92 : 0.62, partIdx: 2 },
+        { r: 54, dx: 42 * exp, color: '#f59e0b', hi: '#fde68a', alpha: 0.92, partIdx: 1 },
+        { r: 28, dx: 112 * exp, color: '#fef08a', hi: '#ffffff', alpha: 1.0, partIdx: 0 }
+      ];
+      layers.forEach(l => {
+        const p = project(l.dx, 0, 0, w, h);
+        items.push({
+          z: p.z + (exp < 0.05 ? l.r : 0),
+          draw: () => {
+            drawSphere(p.sx, p.sy, l.r * p.scale, l.color, l.hi, xray ? 0.85 : l.alpha);
+            if (l.crust && !xray) {
+              // Subtle green continent patches
+              ctx.save();
+              ctx.fillStyle = 'rgba(22, 163, 74, 0.55)';
+              ctx.beginPath();
+              ctx.ellipse(p.sx - 24 * p.scale, p.sy - 18 * p.scale, 28 * p.scale, 16 * p.scale, 0.4, 0, Math.PI * 2);
+              ctx.ellipse(p.sx + 26 * p.scale, p.sy + 14 * p.scale, 22 * p.scale, 14 * p.scale, -0.3, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.restore();
+            }
+          }
+        });
+        hotspots.push({ idx: l.partIdx, sx: p.sx, sy: p.sy - (l.r + 6) * p.scale, z: p.z });
+      });
+
+    // 3. ANIMAL CELL (THCS)
     } else if (activeModel === 'cell') {
       const organelles = [
         { x: 0, y: 0, z: 0, r: 36, color: '#2563eb', hi: '#93c5fd', partIdx: 0 },
@@ -362,7 +318,6 @@
         { x: -18, y: -56, z: -34, r: 10, color: '#16a34a', hi: '#bbf7d0', partIdx: -1 },
         { x: 24, y: -48, z: 46, r: 9, color: '#16a34a', hi: '#bbf7d0', partIdx: -1 }
       ];
-
       const center = project(0, 0, 0, w, h);
       const memR = (118 + exp * 26) * center.scale;
       items.push({
@@ -393,6 +348,143 @@
         });
         if (o.partIdx >= 0) hotspots.push({ idx: o.partIdx, sx: p.sx, sy: p.sy - (o.r + 8) * p.scale, z: p.z });
       });
+
+    // 4. PLANT CELL (THCS)
+    } else if (activeModel === 'plant_cell') {
+      // 3D Hexagonal prism cellulose cell wall
+      const R = 115 + exp * 30;
+      const H = 48 + exp * 18;
+      const topPts = [], botPts = [];
+      for (let i = 0; i < 6; i++) {
+        const a = (i / 6) * Math.PI * 2;
+        topPts.push(project(Math.cos(a) * R, -H, Math.sin(a) * R, w, h));
+        botPts.push(project(Math.cos(a) * R, H, Math.sin(a) * R, w, h));
+      }
+      items.push({
+        z: 190,
+        draw: () => {
+          ctx.save();
+          ctx.strokeStyle = '#15803d';
+          ctx.fillStyle = 'rgba(34, 197, 94, 0.08)';
+          ctx.lineWidth = 2.6;
+          [topPts, botPts].forEach(ring => {
+            ctx.beginPath();
+            ring.forEach((p, idx) => idx === 0 ? ctx.moveTo(p.sx, p.sy) : ctx.lineTo(p.sx, p.sy));
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+          });
+          for (let i = 0; i < 6; i++) drawBond(topPts[i], botPts[i], 2.2, '#15803d');
+          ctx.restore();
+        }
+      });
+      hotspots.push({ idx: 0, sx: topPts[0].sx, sy: topPts[0].sy - 10, z: topPts[0].z });
+
+      const parts = [
+        { x: -16, y: 4, z: 0, r: 48, color: '#0ea5e9', hi: '#bae6fd', alpha: 0.78, partIdx: 1 }, // Giant Vacuole
+        { x: 52, y: -12, z: 22, r: 24, color: '#2563eb', hi: '#93c5fd', alpha: 1, partIdx: 3 }, // Nucleus
+        { x: 46, y: 26, z: -32, r: 15, color: '#16a34a', hi: '#86efac', alpha: 1, partIdx: 2 }, // Chloroplast 1
+        { x: -56, y: -22, z: 36, r: 14, color: '#16a34a', hi: '#86efac', alpha: 1, partIdx: -1 },
+        { x: 18, y: -32, z: -48, r: 13, color: '#16a34a', hi: '#86efac', alpha: 1, partIdx: -1 }
+      ];
+      parts.forEach(o => {
+        const m = 1 + exp * 0.7;
+        const p = project(o.x * m, o.y * m, o.z * m, w, h);
+        items.push({ z: p.z, draw: () => drawSphere(p.sx, p.sy, o.r * p.scale, o.color, o.hi, xray ? 0.8 : o.alpha) });
+        if (o.partIdx >= 0) hotspots.push({ idx: o.partIdx, sx: p.sx, sy: p.sy - (o.r + 8) * p.scale, z: p.z });
+      });
+
+    // 5. HUMAN HEART (THCS)
+    } else if (activeModel === 'heart') {
+      const beat = 1 + Math.pow(Math.max(0, Math.sin(time * 4.5)), 6) * 0.085;
+      const sep = exp * 46;
+      const chambers = [
+        { x: 28 + sep, y: 26 + sep * 0.4, z: 12, r: 42 * beat, color: '#dc2626', hi: '#fca5a5', partIdx: 0 },
+        { x: 38 + sep, y: -32 - sep * 0.4, z: -8, r: 30 * beat, color: '#ef4444', hi: '#fecaca', partIdx: 1 },
+        { x: -30 - sep, y: 24 + sep * 0.4, z: 18, r: 37 * beat, color: '#2563eb', hi: '#93c5fd', partIdx: 2 },
+        { x: -38 - sep, y: -30 - sep * 0.4, z: -4, r: 28 * beat, color: '#3b82f6', hi: '#bfdbfe', partIdx: -1 },
+        { x: 8, y: -82 - sep * 0.6, z: 0, r: 20, color: '#b91c1c', hi: '#f87171', partIdx: 3 }
+      ];
+      for (let i = 0; i < 12; i++) {
+        const t = (time * 0.9 + i / 12) % 1;
+        const isOxy = i % 2 === 0;
+        const bp = project((isOxy ? 26 : -26) + Math.sin(t * Math.PI * 2) * 14, 60 - t * 140, Math.cos(t * Math.PI * 2) * 24, w, h);
+        items.push({ z: bp.z - 25, draw: () => drawSphere(bp.sx, bp.sy, 4.2 * bp.scale, isOxy ? '#ef4444' : '#3b82f6', '#ffffff', 0.9) });
+      }
+      chambers.forEach(c => {
+        const p = project(c.x, c.y, c.z, w, h);
+        items.push({ z: p.z, draw: () => drawSphere(p.sx, p.sy, c.r * p.scale, c.color, c.hi, xray ? 0.85 : 0.96) });
+        if (c.partIdx >= 0) hotspots.push({ idx: c.partIdx, sx: p.sx, sy: p.sy - (c.r + 8) * p.scale, z: p.z });
+      });
+
+    // 6. DIGESTIVE SYSTEM (THCS)
+    } else if (activeModel === 'digestive') {
+      const m = 1 + exp * 0.5;
+      const organs = [
+        { x: 0, y: -96 * m, z: 0, r: 14, color: '#fb7185', hi: '#ffe4e6', partIdx: 0 }, // Esophagus top
+        { x: 0, y: -62 * m, z: 4, r: 13, color: '#fb7185', hi: '#ffe4e6', partIdx: -1 },
+        { x: 30 * m, y: -22 * m, z: 16, r: 30, color: '#e11d48', hi: '#fda4af', partIdx: 1 }, // Stomach
+        { x: -42 * m, y: -32 * m, z: 10, r: 32, color: '#9f1239', hi: '#f43f5e', partIdx: 2 }, // Liver
+        { x: 0, y: 34 * m, z: 18, r: 28, color: '#f97316', hi: '#fed7aa', partIdx: 3 }, // Small Intestine
+        { x: -44 * m, y: 42 * m, z: -12, r: 20, color: '#b45309', hi: '#fde68a', partIdx: 4 }, // Large Intestine left
+        { x: 44 * m, y: 42 * m, z: -12, r: 20, color: '#b45309', hi: '#fde68a', partIdx: -1 },
+        { x: 0, y: 78 * m, z: -10, r: 16, color: '#b45309', hi: '#fde68a', partIdx: -1 }
+      ];
+      // Esophagus tube & animated food bolus
+      const pTop = project(0, -108 * m, 0, w, h);
+      const pStom = project(30 * m, -22 * m, 16, w, h);
+      items.push({ z: 20, draw: () => drawBond(pTop, pStom, 8 * pTop.scale, '#fda4af') });
+
+      const tBolus = (time * 0.5) % 1;
+      const bx = Math.sin(tBolus * Math.PI * 3) * 24;
+      const by = -100 + tBolus * 180;
+      const bp = project(bx, by, 26, w, h);
+      items.push({ z: bp.z - 30, draw: () => drawSphere(bp.sx, bp.sy, 6 * bp.scale, '#facc15', '#ffffff') });
+
+      organs.forEach(o => {
+        const p = project(o.x, o.y, o.z, w, h);
+        items.push({ z: p.z, draw: () => drawSphere(p.sx, p.sy, o.r * p.scale, o.color, o.hi) });
+        if (o.partIdx >= 0) hotspots.push({ idx: o.partIdx, sx: p.sx, sy: p.sy - (o.r + 8) * p.scale, z: p.z });
+      });
+
+    // 7. BOHR ATOM & ELECTRON SHELLS (THPT)
+    } else if (activeModel === 'atom') {
+      const shells = [
+        { r: 58 * (1 + exp * 0.35), tiltX: 0.4, tiltZ: 0.2, speed: 2.2, count: 2, partIdx: 1 },
+        { r: 96 * (1 + exp * 0.45), tiltX: -0.6, tiltZ: 0.9, speed: 1.4, count: 4, partIdx: 2 },
+        { r: 136 * (1 + exp * 0.55), tiltX: 0.9, tiltZ: -0.6, speed: 0.9, count: 3, partIdx: 3 }
+      ];
+      const orbitColor = theme.isDark ? 'rgba(56,189,248,0.3)' : 'rgba(29,78,216,0.22)';
+      shells.forEach(sh => draw3DOrbit(sh.r, w, h, orbitColor, sh.tiltX, sh.tiltZ));
+
+      // Clustered Nucleus (Protons + Neutrons)
+      const nucleons = [
+        { x: 0, y: 0, z: 0, c: '#dc2626' }, { x: 10, y: 6, z: 5, c: '#64748b' },
+        { x: -10, y: 5, z: -6, c: '#dc2626' }, { x: 4, y: -10, z: 6, c: '#64748b' },
+        { x: -5, y: -7, z: 9, c: '#dc2626' }, { x: 7, y: 4, z: -9, c: '#64748b' }
+      ];
+      nucleons.forEach((n, idx) => {
+        const mult = 1 + exp * 1.4;
+        const p = project(n.x * mult, n.y * mult, n.z * mult, w, h);
+        items.push({ z: p.z, draw: () => drawSphere(p.sx, p.sy, 11 * p.scale, n.c, '#ffffff') });
+        if (idx === 0) hotspots.push({ idx: 0, sx: p.sx, sy: p.sy - 24 * p.scale, z: p.z });
+      });
+
+      // Orbiting electrons
+      shells.forEach(sh => {
+        for (let i = 0; i < sh.count; i++) {
+          const a = time * sh.speed + (i / sh.count) * Math.PI * 2;
+          const x = Math.cos(a) * sh.r, z = Math.sin(a) * sh.r;
+          const y1 = -z * Math.sin(sh.tiltX), z1 = z * Math.cos(sh.tiltX);
+          const x2 = x * Math.cos(sh.tiltZ) - y1 * Math.sin(sh.tiltZ);
+          const y2 = x * Math.sin(sh.tiltZ) + y1 * Math.cos(sh.tiltZ);
+          const p = project(x2, y2, z1, w, h);
+          items.push({ z: p.z, draw: () => drawSphere(p.sx, p.sy, 6.5 * p.scale, '#0ea5e9', '#e0f2fe') });
+          if (i === 0) hotspots.push({ idx: sh.partIdx, sx: p.sx, sy: p.sy - 14 * p.scale, z: p.z });
+        }
+      });
+
+    // 8. METHANE MOLECULE CH4 (THPT)
     } else if (activeModel === 'molecule') {
       const d = 88 * (1 + exp * 0.55);
       const k = d / Math.sqrt(3);
@@ -403,7 +495,6 @@
         { x: -k, y: k, z: -k, r: 18, color: '#0ea5e9', hi: '#e0f2fe', label: 'H', partIdx: -1 },
         { x: -k, y: -k, z: k, r: 18, color: '#0ea5e9', hi: '#e0f2fe', label: 'H', partIdx: -1 }
       ];
-
       const p0 = project(0, 0, 0, w, h);
       draw3DOrbit(d * 1.15, w, h, theme.isDark ? 'rgba(56,189,248,0.25)' : 'rgba(14,165,233,0.22)');
       hotspots.push({ idx: 3, sx: p0.sx - d * 0.85 * p0.scale, sy: p0.sy + 35 * p0.scale, z: 20 });
@@ -411,20 +502,7 @@
       atoms.forEach((a, idx) => {
         const p = project(a.x, a.y, a.z, w, h);
         if (idx > 0) {
-          items.push({
-            z: (p.z + p0.z) / 2 + 1,
-            draw: () => {
-              ctx.save();
-              ctx.strokeStyle = theme.isDark ? '#94a3b8' : '#475569';
-              ctx.lineWidth = Math.max(2, 6 * p.scale);
-              ctx.lineCap = 'round';
-              ctx.beginPath();
-              ctx.moveTo(p0.sx, p0.sy);
-              ctx.lineTo(p.sx, p.sy);
-              ctx.stroke();
-              ctx.restore();
-            }
-          });
+          items.push({ z: (p.z + p0.z) / 2 + 1, draw: () => drawBond(p0, p, 6 * p.scale, theme.isDark ? '#94a3b8' : '#475569') });
           if (idx === 2) hotspots.push({ idx: 2, sx: (p0.sx + p.sx) / 2, sy: (p0.sy + p.sy) / 2, z: (p0.z + p.z) / 2 });
         }
         items.push({
@@ -442,32 +520,196 @@
         });
         if (a.partIdx >= 0) hotspots.push({ idx: a.partIdx, sx: p.sx, sy: p.sy - (a.r + 10) * p.scale, z: p.z });
       });
-    } else if (activeModel === 'heart') {
-      const beat = 1 + Math.pow(Math.max(0, Math.sin(time * 4.5)), 6) * 0.085;
-      const sep = exp * 46;
-      const chambers = [
-        { x: 28 + sep, y: 26 + sep * 0.4, z: 12, r: 42 * beat, color: '#dc2626', hi: '#fca5a5', partIdx: 0 },
-        { x: 38 + sep, y: -32 - sep * 0.4, z: -8, r: 30 * beat, color: '#ef4444', hi: '#fecaca', partIdx: 1 },
-        { x: -30 - sep, y: 24 + sep * 0.4, z: 18, r: 37 * beat, color: '#2563eb', hi: '#93c5fd', partIdx: 2 },
-        { x: -38 - sep, y: -30 - sep * 0.4, z: -4, r: 28 * beat, color: '#3b82f6', hi: '#bfdbfe', partIdx: -1 },
-        { x: 8, y: -82 - sep * 0.6, z: 0, r: 20, color: '#b91c1c', hi: '#f87171', partIdx: 3 }
-      ];
 
-      for (let i = 0; i < 12; i++) {
-        const t = (time * 0.9 + i / 12) % 1;
-        const isOxy = i % 2 === 0;
-        const bp = project((isOxy ? 26 : -26) + Math.sin(t * Math.PI * 2) * 14, 60 - t * 140, Math.cos(t * Math.PI * 2) * 24, w, h);
+    // 9. BENZENE RING C6H6 (THPT)
+    } else if (activeModel === 'benzene') {
+      const rC = 76;
+      const rH = 128 + exp * 30;
+      const piOffset = 28 + exp * 48;
+      // Upper and lower delocalized pi-electron rings
+      draw3DOrbit(rC * 0.88, w, h, 'rgba(245, 158, 11, 0.75)', 0, 0, -piOffset);
+      draw3DOrbit(rC * 0.88, w, h, 'rgba(245, 158, 11, 0.75)', 0, 0, piOffset);
+      const piPin = project(rC * 0.88, -piOffset, 0, w, h);
+      hotspots.push({ idx: 1, sx: piPin.sx, sy: piPin.sy - 12, z: piPin.z });
+
+      const cPts = [];
+      for (let i = 0; i < 6; i++) {
+        const a = (i / 6) * Math.PI * 2;
+        const pc = project(Math.cos(a) * rC, 0, Math.sin(a) * rC, w, h);
+        const ph = project(Math.cos(a) * rH, 0, Math.sin(a) * rH, w, h);
+        cPts.push(pc);
+        items.push({ z: (pc.z + ph.z) / 2 + 1, draw: () => drawBond(pc, ph, 4.5 * pc.scale, theme.muted) });
         items.push({
-          z: bp.z - 25,
-          draw: () => drawSphere(bp.sx, bp.sy, 4.2 * bp.scale, isOxy ? '#ef4444' : '#3b82f6', '#ffffff', 0.9)
+          z: pc.z,
+          draw: () => {
+            drawSphere(pc.sx, pc.sy, 18 * pc.scale, '#334155', '#cbd5e1');
+            ctx.fillStyle = '#fff'; ctx.font = '700 11px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillText('C', pc.sx, pc.sy);
+          }
+        });
+        items.push({
+          z: ph.z,
+          draw: () => {
+            drawSphere(ph.sx, ph.sy, 12 * ph.scale, '#0ea5e9', '#e0f2fe');
+            ctx.fillStyle = '#fff'; ctx.font = '700 10px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillText('H', ph.sx, ph.sy);
+          }
+        });
+        if (i === 0) hotspots.push({ idx: 0, sx: pc.sx, sy: pc.sy - 24 * pc.scale, z: pc.z });
+        if (i === 2) hotspots.push({ idx: 2, sx: ph.sx, sy: ph.sy - 18 * ph.scale, z: ph.z });
+      }
+      for (let i = 0; i < 6; i++) {
+        const p1 = cPts[i], p2 = cPts[(i + 1) % 6];
+        items.push({ z: (p1.z + p2.z) / 2 + 1, draw: () => drawBond(p1, p2, 5.5 * p1.scale, theme.isDark ? '#cbd5e1' : '#334155') });
+      }
+
+    // 10. DNA DOUBLE HELIX (THPT)
+    } else if (activeModel === 'dna') {
+      const steps = 14;
+      const rad = 52;
+      const unzip = exp * 58;
+      let prev1 = null, prev2 = null;
+      for (let i = 0; i < steps; i++) {
+        const y = -125 + (i / (steps - 1)) * 250;
+        const a = i * 0.58 + time * 0.7;
+        const isAT = i % 2 === 0;
+        const x1 = Math.cos(a) * rad - unzip, z1 = Math.sin(a) * rad;
+        const x2 = Math.cos(a + Math.PI) * rad + unzip, z2 = Math.sin(a + Math.PI) * rad;
+        const p1 = project(x1, y, z1, w, h);
+        const p2 = project(x2, y, z2, w, h);
+        const mid = project((x1 + x2) / 2, y, (z1 + z2) / 2, w, h);
+
+        if (prev1) {
+          const a1 = prev1, b1 = p1, a2 = prev2, b2 = p2;
+          items.push({ z: (a1.z + b1.z) / 2, draw: () => drawBond(a1, b1, 4 * b1.scale, '#2563eb') });
+          items.push({ z: (a2.z + b2.z) / 2, draw: () => drawBond(a2, b2, 4 * b2.scale, '#0d9488') });
+        }
+        prev1 = p1; prev2 = p2;
+
+        // Complementary base-pair rung
+        if (exp < 0.75) {
+          items.push({
+            z: mid.z + 1,
+            draw: () => {
+              drawBond(p1, mid, 3.5 * mid.scale, isAT ? '#ef4444' : '#f59e0b');
+              drawBond(mid, p2, 3.5 * mid.scale, isAT ? '#22c55e' : '#38bdf8');
+            }
+          });
+        }
+        items.push({ z: p1.z, draw: () => drawSphere(p1.sx, p1.sy, 8 * p1.scale, '#2563eb', '#93c5fd') });
+        items.push({ z: p2.z, draw: () => drawSphere(p2.sx, p2.sy, 8 * p2.scale, '#0d9488', '#99f6e4') });
+
+        if (i === 2) hotspots.push({ idx: 0, sx: p1.sx, sy: p1.sy - 14, z: p1.z });
+        if (i === 5) hotspots.push({ idx: 2, sx: mid.sx, sy: mid.sy - 10, z: mid.z });
+        if (i === 8) hotspots.push({ idx: 1, sx: mid.sx, sy: mid.sy - 10, z: mid.z });
+        if (i === 11) hotspots.push({ idx: 3, sx: p2.sx, sy: p2.sy - 14, z: p2.z });
+      }
+
+    // 11. NEURON & ACTION POTENTIAL (THPT)
+    } else if (activeModel === 'neuron') {
+      const soma = project(-95, 0, 0, w, h);
+      // Dendrites radiating from Soma
+      const dendEnds = [
+        [-152, -46, 20], [-156, 12, -28], [-142, 52, 18], [-125, -62, -24], [-130, 62, -18]
+      ];
+      dendEnds.forEach((d, idx) => {
+        const pd = project(d[0] - exp * 25, d[1] * (1 + exp * 0.4), d[2], w, h);
+        items.push({ z: (soma.z + pd.z) / 2, draw: () => drawBond(soma, pd, 3.2 * soma.scale, '#0ea5e9') });
+        if (idx === 0) hotspots.push({ idx: 1, sx: pd.sx, sy: pd.sy - 10, z: pd.z });
+      });
+
+      items.push({ z: soma.z, draw: () => drawSphere(soma.sx, soma.sy, 26 * soma.scale, '#2563eb', '#93c5fd') });
+      hotspots.push({ idx: 0, sx: soma.sx, sy: soma.sy - 32 * soma.scale, z: soma.z });
+
+      // Axon + Myelin Sheaths
+      const pEnd = project(128, 0, 0, w, h);
+      items.push({ z: 10, draw: () => drawBond(soma, pEnd, 4 * soma.scale, '#38bdf8') });
+
+      [-45, 5, 55, 98].forEach((mx, idx) => {
+        const pm = project(mx, exp * (idx % 2 === 0 ? -24 : 24), 0, w, h);
+        items.push({ z: pm.z, draw: () => drawSphere(pm.sx, pm.sy, 15 * pm.scale, '#f59e0b', '#fef3c7') });
+        if (idx === 1) hotspots.push({ idx: 2, sx: pm.sx, sy: pm.sy - 20 * pm.scale, z: pm.z });
+      });
+
+      // Synaptic Terminals
+      [[156, -34, 15], [160, 0, -18], [156, 36, 12]].forEach((s, idx) => {
+        const ps = project(s[0] + exp * 20, s[1], s[2], w, h);
+        items.push({ z: (pEnd.z + ps.z) / 2, draw: () => drawBond(pEnd, ps, 2.5 * ps.scale, '#0ea5e9') });
+        items.push({ z: ps.z, draw: () => drawSphere(ps.sx, ps.sy, 9 * ps.scale, '#16a34a', '#bbf7d0') });
+        if (idx === 0) hotspots.push({ idx: 3, sx: ps.sx, sy: ps.sy - 14, z: ps.z });
+      });
+
+      // Animated Electrical Impulse traveling along Axon
+      const tImp = (time * 0.75) % 1;
+      const impP = project(-90 + tImp * 245, 0, 12, w, h);
+      items.push({ z: impP.z - 40, draw: () => drawSphere(impP.sx, impP.sy, 8 * impP.scale, '#facc15', '#ffffff') });
+
+    // 12. MAGNETIC FIELD & SOLENOID COIL (THPT)
+    } else if (activeModel === 'magnetic') {
+      const loops = 7;
+      const coilR = 46;
+      const len = 180 + exp * 50;
+
+      // Magnetic field lines (closed loops around solenoid)
+      const fieldAngles = [0, Math.PI / 2, Math.PI, (3 * Math.PI) / 2];
+      fieldAngles.forEach((fa, fi) => {
+        items.push({
+          z: 5,
+          draw: () => {
+            ctx.save();
+            ctx.strokeStyle = theme.isDark ? 'rgba(56,189,248,0.45)' : 'rgba(29,78,216,0.35)';
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            for (let i = 0; i <= 48; i++) {
+              const t = (i / 48) * Math.PI * 2;
+              const fx = Math.cos(t) * (len * 0.72);
+              const fr = (Math.sin(t) > 0 ? 1 : -1) * Math.pow(Math.abs(Math.sin(t)), 0.75) * (95 + exp * 25);
+              const fy = Math.cos(fa) * fr;
+              const fz = Math.sin(fa) * fr;
+              const p = project(fx, fy, fz, w, h);
+              if (i === 0) ctx.moveTo(p.sx, p.sy); else ctx.lineTo(p.sx, p.sy);
+            }
+            ctx.stroke();
+            ctx.restore();
+          }
+        });
+        // Moving flux particle on each field loop
+        const tFlux = (time * 0.65 + fi * 0.25) % 1;
+        const aFlux = tFlux * Math.PI * 2;
+        const fx = Math.cos(aFlux) * (len * 0.72);
+        const fr = (Math.sin(aFlux) > 0 ? 1 : -1) * Math.pow(Math.abs(Math.sin(aFlux)), 0.75) * (95 + exp * 25);
+        const fp = project(fx, Math.cos(fa) * fr, Math.sin(fa) * fr, w, h);
+        items.push({ z: fp.z - 20, draw: () => drawSphere(fp.sx, fp.sy, 5 * fp.scale, '#38bdf8', '#ffffff') });
+      });
+
+      // Copper Solenoid Coil Turns
+      for (let i = 0; i < loops; i++) {
+        const cx = -len / 2 + (i / (loops - 1)) * len;
+        items.push({
+          z: 0,
+          draw: () => {
+            ctx.save();
+            ctx.strokeStyle = '#ea580c';
+            ctx.lineWidth = 4.5;
+            ctx.beginPath();
+            for (let j = 0; j <= 32; j++) {
+              const a = (j / 32) * Math.PI * 2;
+              const p = project(cx, Math.cos(a) * coilR, Math.sin(a) * coilR, w, h);
+              if (j === 0) ctx.moveTo(p.sx, p.sy); else ctx.lineTo(p.sx, p.sy);
+            }
+            ctx.stroke();
+            ctx.restore();
+          }
         });
       }
 
-      chambers.forEach(c => {
-        const p = project(c.x, c.y, c.z, w, h);
-        items.push({ z: p.z, draw: () => drawSphere(p.sx, p.sy, c.r * p.scale, c.color, c.hi, xray ? 0.85 : 0.96) });
-        if (c.partIdx >= 0) hotspots.push({ idx: c.partIdx, sx: p.sx, sy: p.sy - (c.r + 8) * p.scale, z: p.z });
-      });
+      // Uniform internal B-field arrows
+      const pN = project(len * 0.56, 0, 0, w, h);
+      const pS = project(-len * 0.56, 0, 0, w, h);
+      items.push({ z: -10, draw: () => drawBond(pS, pN, 3 * pN.scale, '#ef4444') });
+      hotspots.push({ idx: 0, sx: project(0, -coilR - 10, 0, w, h).sx, sy: project(0, -coilR - 10, 0, w, h).sy, z: 0 });
+      hotspots.push({ idx: 1, sx: project(0, 0, 0, w, h).sx, sy: project(0, 0, 0, w, h).sy, z: -10 });
+      hotspots.push({ idx: 2, sx: pN.sx, sy: pN.sy - 18, z: pN.z });
     }
 
     items.sort((a, b) => b.z - a.z);
@@ -606,7 +848,48 @@
   });
 
   // ============================================================
-  // 5. Model Switching, Inspector, AI Mascot & Quiz
+  // 4. Dynamic Grade Filter & Model Tabs
+  // ============================================================
+  const modelTablist = document.getElementById('model-tablist');
+
+  function renderModelTabs() {
+    modelTablist.innerHTML = '';
+    const keys = Object.keys(MODELS).filter(k => activeLevel === 'all' || MODELS[k].level === activeLevel);
+    if (!keys.includes(activeModel) && keys.length) {
+      activeModel = keys[0];
+    }
+    keys.forEach(k => {
+      const m = MODELS[k];
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.setAttribute('role', 'tab');
+      btn.id = 'tab-' + k;
+      btn.dataset.model = k;
+      btn.setAttribute('aria-selected', String(k === activeModel));
+      btn.textContent = m.shortName;
+      btn.addEventListener('click', () => {
+        loadModel(k);
+        btn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      });
+      modelTablist.appendChild(btn);
+    });
+  }
+
+  document.querySelectorAll('.level-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeLevel = btn.dataset.level;
+      document.querySelectorAll('.level-btn').forEach(b => {
+        const on = b.dataset.level === activeLevel;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      renderModelTabs();
+      loadModel(activeModel);
+    });
+  });
+
+  // ============================================================
+  // 5. Model Inspector, AI Mascot & Quiz
   // ============================================================
   function selectPart(idx, moveCam = false) {
     const model = MODELS[activeModel];
@@ -627,7 +910,9 @@
     document.getElementById('model-desc').textContent = m.desc;
     document.getElementById('model-meta-badge').textContent = m.meta;
 
-    document.querySelectorAll('[data-model]').forEach(t => t.setAttribute('aria-selected', String(t.dataset.model === key)));
+    document.querySelectorAll('#model-tablist [data-model]').forEach(t => {
+      t.setAttribute('aria-selected', String(t.dataset.model === key));
+    });
 
     const partList = document.getElementById('part-list');
     partList.innerHTML = '';
@@ -658,8 +943,6 @@
     renderQuiz();
     announce('Đã chuyển sang mô hình ' + m.title);
   }
-
-  document.querySelectorAll('[data-model]').forEach(tab => tab.addEventListener('click', () => loadModel(tab.dataset.model)));
 
   const panelTabs = document.querySelectorAll('[data-panel]');
   panelTabs.forEach(tab => {
@@ -750,15 +1033,23 @@
   document.getElementById('quiz-reset-btn').addEventListener('click', renderQuiz);
 
   // ============================================================
-  // 6. K12 Library
+  // 6. K12 Library (All 12 THCS & THPT Models + Virtual Labs)
   // ============================================================
   const LIBRARY = [
-    { title: 'Hệ Mặt Trời & Chuyển động hành tinh', cat: 'K12 Tự nhiên', grade: 'THCS', subject: 'KHTN 6', modelKey: 'solar', desc: 'Quan sát quỹ đạo 8 hành tinh, hiện tượng ngày đêm và vành đai Sao Thổ.' },
-    { title: 'Cấu tạo Tế bào Động vật 3D', cat: 'K12 Tự nhiên', grade: 'THCS', subject: 'KHTN 6', modelKey: 'cell', desc: 'Tách lớp màng sinh chất, khám phá nhân tế bào, ty thể và lưới nội chất.' },
-    { title: 'Hình học Phân tử & Liên kết hóa học', cat: 'STEM 3D', grade: 'THPT', subject: 'Hóa học 10', modelKey: 'molecule', desc: 'Cấu trúc tứ diện đều 109,5°, đám mây electron và mạng tinh thể 3D.' },
-    { title: 'Hệ Tuần Hoàn & Hoạt động của Tim', cat: 'K12 Tự nhiên', grade: 'THCS', subject: 'KHTN 8', modelKey: 'heart', desc: 'Mô phỏng 4 ngăn tim đập theo nhịp sinh học và hai vòng tuần hoàn máu.' },
-    { title: 'Thí nghiệm Định luật Ohm & Mạch điện', cat: 'Khoa học & Công nghệ', grade: 'THCS', subject: 'Vật lý 9', labKey: 'ohm', desc: 'Điều chỉnh nguồn điện, điện trở và đo cường độ dòng điện trực tiếp.' },
-    { title: 'Di sản Hoàng Thành Thăng Long XR', cat: 'Văn hóa & Lịch sử', grade: 'Tiểu học', subject: 'Lịch sử 4', modelKey: 'solar', desc: 'Khám phá kiến trúc lịch sử trực quan kết hợp thuyết minh Auto Tour.' }
+    { title: 'Hệ Mặt Trời & Chuyển động hành tinh', cat: 'K12 Tự nhiên', grade: 'THCS', subject: 'KHTN 6', modelKey: 'solar', desc: 'Quỹ đạo 8 hành tinh, Mặt Trăng và vành đai Sao Thổ trong không gian 3D.' },
+    { title: 'Cấu tạo Trái Đất & Địa tầng', cat: 'K12 Tự nhiên', grade: 'THCS', subject: 'Địa lý 6', modelKey: 'earth', desc: 'Tách lớp Vỏ Trái Đất, Manti, Lõi ngoài lỏng và Lõi trong rắn.' },
+    { title: 'Tế bào Động vật 3D', cat: 'K12 Tự nhiên', grade: 'THCS', subject: 'KHTN 6', modelKey: 'cell', desc: 'Mổ xẻ màng sinh chất, nhân tế bào, ty thể, bộ máy Golgi và lưới nội chất.' },
+    { title: 'Tế bào Thực vật & Lục lạp', cat: 'K12 Tự nhiên', grade: 'THCS', subject: 'KHTN 6', modelKey: 'plant_cell', desc: 'Thành tế bào cellulose hình lục giác, không bào trung tâm và lục lạp quang hợp.' },
+    { title: 'Hệ Tuần Hoàn & Tim Người 3D', cat: 'K12 Tự nhiên', grade: 'THCS', subject: 'KHTN 8', modelKey: 'heart', desc: '4 ngăn tim co bóp theo nhịp sinh học và dòng máu giàu/nghèo oxy.' },
+    { title: 'Hệ Tiêu Hóa Người 3D', cat: 'K12 Tự nhiên', grade: 'THCS', subject: 'KHTN 8', modelKey: 'digestive', desc: 'Thực quản, dạ dày, gan, ruột non và ruột già với quá trình tiêu hóa.' },
+    { title: 'Mô hình Nguyên tử Bohr & Lớp Electron', cat: 'STEM 3D', grade: 'THPT', subject: 'Hóa 10 · Lý 12', modelKey: 'atom', desc: 'Hạt nhân Proton–Neutron và các lớp vỏ electron K, L, M quay 3D.' },
+    { title: 'Phân tử Tứ diện Metan (CH₄)', cat: 'STEM 3D', grade: 'THPT', subject: 'Hóa 10 & 11', modelKey: 'molecule', desc: 'Lai hóa sp³ hình tứ diện đều, góc liên kết 109,5° và mây electron.' },
+    { title: 'Vòng Benzen C₆H₆ & Hệ liên hợp π', cat: 'STEM 3D', grade: 'THPT', subject: 'Hóa 11', modelKey: 'benzene', desc: 'Lục giác đều phẳng sp² và 2 vòng mây electron π giải tỏa.' },
+    { title: 'Chuỗi xoắn kép ADN (Watson–Crick)', cat: 'K12 Tự nhiên', grade: 'THPT', subject: 'Sinh 10 & 12', modelKey: 'dna', desc: '2 mạch polynucleotide ngược chiều, cặp bazơ A–T, G–C và tháo xoắn.' },
+    { title: 'Tế bào Thần kinh (Neuron) & Xung điện', cat: 'K12 Tự nhiên', grade: 'THPT', subject: 'Sinh 11', modelKey: 'neuron', desc: 'Thân nơron, sợi nhánh, bao myelin và dẫn truyền nhảy cóc qua eo Ranvier.' },
+    { title: 'Từ trường Ống dây Solenoid', cat: 'Khoa học & Công nghệ', grade: 'THPT', subject: 'Vật lý 11 & 12', modelKey: 'magnetic', desc: 'Cuộn dây đồng dẫn dòng điện và hệ đường sức từ khép kín N → S.' },
+    { title: 'Thí nghiệm ảo Định luật Ohm', cat: 'Khoa học & Công nghệ', grade: 'THCS', subject: 'Vật lý 9', labKey: 'ohm', desc: 'Điều chỉnh nguồn điện U, điện trở R và quan sát dòng electron trực tiếp.' },
+    { title: 'Thí nghiệm ảo Thang pH & Quỳ tím', cat: 'STEM 3D', grade: 'THCS', subject: 'KHTN 8', labKey: 'ph', desc: 'Nhúng giấy chỉ thị vào 6 dung dịch từ axit mạnh HCl đến bazơ mạnh NaOH.' }
   ];
 
   let libCat = 'all';
@@ -800,8 +1091,18 @@
       `;
       card.querySelector('.open-item-btn').addEventListener('click', () => {
         if (item.labKey) {
+          document.querySelector(`[data-lab="${item.labKey}"]`)?.click();
           document.getElementById('virtual-lab').scrollIntoView({ behavior: 'smooth' });
         } else {
+          if (activeLevel !== 'all' && MODELS[item.modelKey].level !== activeLevel) {
+            activeLevel = 'all';
+            document.querySelectorAll('.level-btn').forEach(b => {
+              const on = b.dataset.level === 'all';
+              b.classList.toggle('active', on);
+              b.setAttribute('aria-pressed', String(on));
+            });
+            renderModelTabs();
+          }
           loadModel(item.modelKey);
           document.getElementById('studio-3d').scrollIntoView({ behavior: 'smooth' });
         }
@@ -855,10 +1156,7 @@
   resizeOhmCanvas();
 
   function updateOhmStats() {
-    const U = Number(ohmU.value);
-    const R = Number(ohmR.value);
-    const I = U / R;
-    const P = U * I;
+    const U = Number(ohmU.value), R = Number(ohmR.value), I = U / R, P = U * I;
     document.getElementById('ohm-u-val').textContent = U + ' V';
     document.getElementById('ohm-r-val').textContent = R + ' Ω';
     document.getElementById('ohm-i-out').textContent = I.toFixed(2) + ' A';
@@ -873,18 +1171,14 @@
   updateOhmStats();
 
   function drawOhm() {
-    const w = ohmCanvas.clientWidth;
-    const h = ohmCanvas.clientHeight;
+    const w = ohmCanvas.clientWidth, h = ohmCanvas.clientHeight;
     if (!w || !h) return;
     ohmCtx.clearRect(0, 0, w, h);
 
-    const U = Number(ohmU.value);
-    const R = Number(ohmR.value);
-    const I = U / R;
+    const U = Number(ohmU.value), R = Number(ohmR.value), I = U / R;
     ohmPhase = (ohmPhase + Math.min(0.06, 0.004 + I * 0.01)) % 1;
 
-    const padX = Math.max(40, w * 0.14);
-    const padY = 56;
+    const padX = Math.max(40, w * 0.14), padY = 56;
     const left = padX, right = w - padX, top = padY, bottom = h - padY;
 
     ohmCtx.strokeStyle = theme.fg;
@@ -983,8 +1277,8 @@
   // ============================================================
   const DEFAULT_ASSIGNMENTS = [
     { id: 1, title: 'Khám phá Hệ Tuần Hoàn — Tim 3D', cls: '8A1', due: '05/01/2027', done: 34, total: 36, avg: '9.1' },
-    { id: 2, title: 'Tách lớp Tế bào Động vật', cls: '6A3', due: '08/01/2027', done: 29, total: 35, avg: '8.6' },
-    { id: 3, title: 'Thí nghiệm ảo Định luật Ohm', cls: '9B2', due: '10/01/2027', done: 24, total: 32, avg: '8.4' }
+    { id: 2, title: 'Chuỗi xoắn kép ADN & Nguyên tắc bổ sung', cls: '12A2', due: '08/01/2027', done: 31, total: 38, avg: '8.8' },
+    { id: 3, title: 'Từ trường Ống dây Solenoid', cls: '11A1', due: '10/01/2027', done: 27, total: 35, avg: '8.5' }
   ];
 
   let assignments = (() => {
@@ -1100,5 +1394,7 @@
   priceStudentBtn.addEventListener('click', () => setPriceMode('student'));
   renderPricing();
 
+  // Initialize Tabs & Default Model
+  renderModelTabs();
   loadModel('solar');
 })();
