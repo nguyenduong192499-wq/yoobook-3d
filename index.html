@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YooBook 3D — Nền tảng Học liệu số 3D/XR &amp; Thí nghiệm ảo</title>
+  <meta name="description" content="Nền tảng học liệu số 3D/XR tương tác cho giáo dục K12 &amp; STEM: xoay 360°, tách lớp mô hình, Auto Tour, AI Mascot, thí nghiệm ảo và quản lý lớp học LMS." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Chuyển tới nội dung chính</a>
+  <div id="live-status" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <rect width="32" height="32" rx="8" fill="var(--primary)" />
+          <path d="M16 6.5L24.5 11.4V20.6L16 25.5L7.5 20.6V11.4L16 6.5Z" stroke="var(--primary-fg)" stroke-width="1.8" stroke-linejoin="round" />
+          <path d="M16 16L24.5 11.4M16 16L7.5 11.4M16 16V25.5" stroke="var(--primary-fg)" stroke-width="1.8" stroke-linejoin="round" />
+        </svg>
+        <span class="brand-name">YooBook <span class="brand-accent">3D</span></span>
+      </a>
+
+      <nav aria-label="Điều hướng chính" class="main-nav">
+        <a href="#studio-3d">Phòng học 3D</a>
+        <a href="#library">Kho học liệu K12</a>
+        <a href="#virtual-lab">Thí nghiệm ảo</a>
+        <a href="#teacher-lms">Góc Giáo viên</a>
+        <a href="#pricing">Bảng giá</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="theme-toggle" class="btn btn-secondary btn-icon" aria-label="Chuyển chế độ Sáng/Tối" title="Chuyển chế độ Sáng/Tối">
+          <span id="theme-icon" aria-hidden="true">🌙</span>
+        </button>
+        <button type="button" id="open-auth-btn" class="btn btn-secondary">Đăng nhập</button>
+        <a href="#studio-3d" class="btn btn-primary hide-xs">Khám phá 3D</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <!-- Hero -->
+    <section id="top" class="container hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Hệ sinh thái học liệu số 3D / XR / AR bám sát GDPT 2018</p>
+        <h1>Biến bài học trừu tượng thành không gian 3D tương tác trực quan</h1>
+        <p class="hero-lead">
+          Xoay 360°, phóng to và tách lớp từng chi tiết cấu tạo, thực hành thí nghiệm ảo an toàn và đồng hành cùng Trợ lý AI Mascot ngay trên trình duyệt.
+        </p>
+        <div class="hero-cta">
+          <a href="#studio-3d" class="btn btn-primary btn-lg">
+            Trải nghiệm mô hình 3D ngay
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <button type="button" id="hero-tour-btn" class="btn btn-secondary btn-lg">Bắt đầu Auto Tour</button>
+        </div>
+      </div>
+
+      <div class="hero-stats">
+        <div>
+          <div class="stat-val">1.200+</div>
+          <div class="stat-label">Mô hình 3D/XR</div>
+        </div>
+        <div>
+          <div class="stat-val">12 lớp</div>
+          <div class="stat-label">Chuẩn GDPT 2018</div>
+        </div>
+        <div>
+          <div class="stat-val">8 kịch bản</div>
+          <div class="stat-label">Tổ chức tiết học</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3D Studio -->
+    <section id="studio-3d" class="container section-block">
+      <div class="surface-card studio-shell">
+        <div class="studio-header">
+          <div role="tablist" aria-label="Chọn mô hình 3D tương tác" class="tablist">
+            <button type="button" role="tab" id="tab-solar" aria-selected="true" data-model="solar">Hệ Mặt Trời</button>
+            <button type="button" role="tab" id="tab-cell" aria-selected="false" data-model="cell">Tế bào Động vật</button>
+            <button type="button" role="tab" id="tab-molecule" aria-selected="false" data-model="molecule">Cấu trúc Phân tử</button>
+            <button type="button" role="tab" id="tab-heart" aria-selected="false" data-model="heart">Hệ Tuần Hoàn (Tim)</button>
+          </div>
+          <span id="model-meta-badge" class="meta-badge">KHTN 6 · Thiên văn</span>
+        </div>
+
+        <div class="studio-grid">
+          <!-- 3D Viewport -->
+          <div class="viewport-col">
+            <div class="viewport-wrap">
+              <canvas id="stage3d" aria-label="Không gian mô phỏng 3D tương tác — kéo để xoay 360 độ, cuộn để phóng to thu nhỏ"></canvas>
+              <div class="viewport-hint">Kéo để xoay 360° · Chạm điểm số để xem cấu tạo</div>
+
+              <div id="tour-banner" hidden class="tour-banner">
+                <div class="tour-banner-head">
+                  <span id="tour-step-label" class="tour-step-label">Auto Tour · Bước 1/5</span>
+                  <button type="button" id="tour-stop-btn" class="btn-mini">Dừng</button>
+                </div>
+                <p id="tour-step-text" class="tour-step-text"></p>
+              </div>
+            </div>
+
+            <div class="studio-toolbar">
+              <div class="toolbar-group">
+                <button type="button" id="btn-tour" class="btn btn-primary btn-sm">
+                  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M4 3.5v9l8-4.5-8-4.5z"/></svg>
+                  <span id="btn-tour-label">Auto Tour</span>
+                </button>
+                <button type="button" id="btn-xray" aria-pressed="false" class="btn btn-secondary btn-sm">X-Quang</button>
+                <button type="button" id="btn-zoom-in" aria-label="Phóng to mô hình" class="btn btn-secondary btn-sm">+</button>
+                <button type="button" id="btn-zoom-out" aria-label="Thu nhỏ mô hình" class="btn btn-secondary btn-sm">−</button>
+                <button type="button" id="btn-reset" class="btn btn-secondary btn-sm">Đặt lại</button>
+              </div>
+
+              <label class="slider-control">
+                <span>Tách lớp 3D</span>
+                <input id="explode-slider" type="range" min="0" max="100" value="0" />
+                <span id="explode-val" class="mono-val">0%</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Right Inspector / AI / Quiz -->
+          <div class="inspector-col">
+            <div role="tablist" aria-label="Công cụ bài học" class="tablist tablist-compact">
+              <button type="button" role="tab" id="ptab-parts" aria-selected="true" data-panel="parts">Cấu tạo chi tiết</button>
+              <button type="button" role="tab" id="ptab-ai" aria-selected="false" data-panel="ai">AI Mascot</button>
+              <button type="button" role="tab" id="ptab-quiz" aria-selected="false" data-panel="quiz">Luyện tập</button>
+            </div>
+
+            <!-- Parts Panel -->
+            <div role="tabpanel" id="panel-parts" aria-labelledby="ptab-parts" class="panel-body">
+              <div class="panel-inner stack-md">
+                <div>
+                  <h2 id="model-title" class="panel-title">Hệ Mặt Trời</h2>
+                  <p id="model-desc" class="muted-text"></p>
+                </div>
+
+                <div class="selected-part-box">
+                  <div class="row-between">
+                    <span class="tag-primary">Đang chọn</span>
+                    <span id="part-index" class="mono-muted">#1</span>
+                  </div>
+                  <h3 id="part-name" class="part-heading">Mặt Trời</h3>
+                  <p id="part-info" class="muted-text"></p>
+                </div>
+
+                <div>
+                  <div class="sub-label">Chọn nhanh bộ phận:</div>
+                  <div id="part-list" class="part-grid"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- AI Mascot Panel -->
+            <div role="tabpanel" id="panel-ai" aria-labelledby="ptab-ai" hidden="until-found" class="panel-body">
+              <div class="panel-inner ai-wrap">
+                <div class="ai-header">
+                  <div class="ai-avatar" aria-hidden="true">AI</div>
+                  <div>
+                    <div class="ai-name">Trợ lý AI YooBot</div>
+                    <div class="muted-xs">Giải đáp trực tiếp theo mô hình đang xem</div>
+                  </div>
+                </div>
+                <div id="ai-messages" class="ai-messages"></div>
+                <div id="ai-suggestions" class="ai-suggestions"></div>
+                <form id="ai-form" class="ai-form">
+                  <label for="ai-input" class="visually-hidden">Đặt câu hỏi cho Trợ lý AI</label>
+                  <input id="ai-input" type="text" placeholder="Hỏi về cấu tạo, chức năng..." class="input-field" />
+                  <button type="submit" class="btn btn-primary btn-sm">Gửi</button>
+                </form>
+              </div>
+            </div>
+
+            <!-- Quiz Panel -->
+            <div role="tabpanel" id="panel-quiz" aria-labelledby="ptab-quiz" hidden="until-found" class="panel-body">
+              <div class="panel-inner stack-sm">
+                <div class="row-between">
+                  <span class="sub-label m-0">Kiểm tra nhanh sau bài học</span>
+                  <span id="quiz-score" class="score-pill">0/2 đúng</span>
+                </div>
+                <div id="quiz-container" class="stack-sm"></div>
+                <button type="button" id="quiz-reset-btn" class="btn btn-secondary btn-full">Làm lại bài tập</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- K12 Library -->
+    <section id="library" class="container section-block">
+      <div class="section-head">
+        <div>
+          <h2>Kho học liệu số 3D/XR</h2>
+          <p class="section-sub">Cấu trúc theo từng cấp lớp, môn học và chủ đề STEM trực quan.</p>
+        </div>
+        <div class="filter-inputs">
+          <label for="lib-search" class="visually-hidden">Tìm kiếm học liệu</label>
+          <input id="lib-search" type="search" placeholder="Tìm bài học (vd: tế bào, sao Thổ...)" class="input-field" />
+          <label for="lib-grade" class="visually-hidden">Lọc theo cấp học</label>
+          <select id="lib-grade" class="input-field">
+            <option value="all">Tất cả cấp học</option>
+            <option value="Tiểu học">Tiểu học</option>
+            <option value="THCS">THCS</option>
+            <option value="THPT">THPT</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="cat-bar" role="group" aria-label="Lọc theo nhóm môn">
+        <button type="button" data-cat="all" class="cat-btn active">Tất cả</button>
+        <button type="button" data-cat="K12 Tự nhiên" class="cat-btn">K12 Tự nhiên</button>
+        <button type="button" data-cat="STEM 3D" class="cat-btn">STEM 3D &amp; Sandbox</button>
+        <button type="button" data-cat="Khoa học & Công nghệ" class="cat-btn">Khoa học &amp; Công nghệ</button>
+        <button type="button" data-cat="Văn hóa & Lịch sử" class="cat-btn">Văn hóa &amp; Lịch sử</button>
+      </div>
+
+      <div id="library-grid" class="card-grid-3"></div>
+    </section>
+
+    <!-- Virtual STEM Lab -->
+    <section id="virtual-lab" class="container section-block">
+      <div class="section-head">
+        <div>
+          <h2>Phòng Thí Nghiệm Ảo STEM</h2>
+          <p class="section-sub">Tự tay thao tác, quan sát hiện tượng Vật lý – Hóa học và lặp lại không giới hạn.</p>
+        </div>
+      </div>
+
+      <div class="surface-card studio-shell">
+        <div role="tablist" aria-label="Chọn thí nghiệm ảo" class="tablist lab-tabs">
+          <button type="button" role="tab" id="lab-tab-ohm" aria-selected="true" data-lab="ohm">Vật lý: Mạch điện &amp; Định luật Ohm</button>
+          <button type="button" role="tab" id="lab-tab-ph" aria-selected="false" data-lab="ph">Hóa học: Thang đo pH &amp; Quỳ tím</button>
+        </div>
+
+        <!-- Lab 1: Ohm -->
+        <div role="tabpanel" id="lab-panel-ohm" aria-labelledby="lab-tab-ohm">
+          <div class="lab-grid">
+            <div class="ohm-stage">
+              <canvas id="ohm-canvas" aria-label="Mô phỏng mạch điện kín có nguồn, điện trở và bóng đèn"></canvas>
+            </div>
+            <div class="stack-md">
+              <div>
+                <h3 class="panel-title">Định luật Ohm: I = U / R</h3>
+                <p class="muted-text">Thay đổi hiệu điện thế (U) và điện trở (R) để quan sát cường độ dòng điện (I) và độ sáng bóng đèn.</p>
+              </div>
+              <div class="stack-sm">
+                <div>
+                  <div class="row-between text-xs mb-1">
+                    <label for="ohm-u" class="fw-600">Hiệu điện thế (U)</label>
+                    <span id="ohm-u-val" class="mono-primary">12 V</span>
+                  </div>
+                  <input id="ohm-u" type="range" min="1" max="24" step="1" value="12" class="range-full" />
+                </div>
+                <div>
+                  <div class="row-between text-xs mb-1">
+                    <label for="ohm-r" class="fw-600">Điện trở (R)</label>
+                    <span id="ohm-r-val" class="mono-primary">6 Ω</span>
+                  </div>
+                  <input id="ohm-r" type="range" min="2" max="40" step="1" value="6" class="range-full" />
+                </div>
+              </div>
+              <div class="metric-grid-3">
+                <div class="metric-box">
+                  <div class="muted-xs">Dòng điện I</div>
+                  <div id="ohm-i-out" class="metric-num">2.00 A</div>
+                </div>
+                <div class="metric-box">
+                  <div class="muted-xs">Công suất P</div>
+                  <div id="ohm-p-out" class="metric-num">24.0 W</div>
+                </div>
+                <div class="metric-box">
+                  <div class="muted-xs">Trạng thái</div>
+                  <div id="ohm-state-out" class="metric-state">Sáng ổn định</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lab 2: pH -->
+        <div role="tabpanel" id="lab-panel-ph" aria-labelledby="lab-tab-ph" hidden="until-found">
+          <div class="lab-grid ph-grid">
+            <div class="ph-stage">
+              <svg role="img" aria-label="Cốc thí nghiệm dung dịch và giấy quỳ đo độ pH" width="200" height="200" viewBox="0 0 200 200">
+                <title>Cốc thí nghiệm độ pH</title>
+                <rect id="ph-liquid" x="52" y="92" width="96" height="82" rx="8" fill="#22c55e" fill-opacity="0.72" />
+                <rect x="92" y="34" width="16" height="88" rx="3" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2" />
+                <rect id="ph-strip-tip" x="92" y="88" width="16" height="34" rx="2" fill="#22c55e" />
+                <path d="M44 52H50V168C50 174 55 178 61 178H139C145 178 150 174 150 168V52H156" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                <line x1="56" y1="88" x2="68" y2="88" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.5" />
+                <line x1="56" y1="118" x2="72" y2="118" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.5" />
+                <line x1="56" y1="148" x2="68" y2="148" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.5" />
+              </svg>
+              <div class="ph-readout-wrap">
+                <div id="ph-readout" class="metric-num">pH = 7.0</div>
+                <div id="ph-type" class="metric-state">Môi trường Trung tính</div>
+              </div>
+            </div>
+            <div class="stack-md">
+              <div>
+                <h3 class="panel-title">Chọn dung dịch để nhúng giấy chỉ thị pH</h3>
+                <p id="ph-explain" class="muted-text">
+                  Nước tinh khiết có nồng độ ion H⁺ và OH⁻ cân bằng nên có pH = 7, giấy chỉ thị giữ màu xanh lá trung tính.
+                </p>
+              </div>
+              <div id="ph-buttons" class="ph-btn-grid"></div>
+              <div>
+                <div class="row-between muted-xs mb-1">
+                  <span>0 (Axit mạnh)</span>
+                  <span>7 (Trung tính)</span>
+                  <span>14 (Bazơ mạnh)</span>
+                </div>
+                <div class="ph-scale" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Teacher LMS -->
+    <section id="teacher-lms" class="container section-block">
+      <div class="section-head">
+        <div>
+          <h2>Góc Giáo viên — Quản lý lớp học (LMS) &amp; Slides 3D</h2>
+          <p class="section-sub">Tạo lớp học, giao bài tương tác 3D, lưu tự động và theo dõi tiến độ theo thời gian thực.</p>
+        </div>
+        <button type="button" id="open-assign-btn" class="btn btn-primary">+ Giao bài 3D mới</button>
+      </div>
+
+      <div class="lms-grid">
+        <div class="surface-card table-card">
+          <div class="table-scroll">
+            <table class="lms-table">
+              <caption>Danh sách bài tập 3D đang giao — Học kỳ I</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Bài học 3D</th>
+                  <th scope="col">Lớp</th>
+                  <th scope="col">Hạn nộp</th>
+                  <th scope="col">Hoàn thành</th>
+                  <th scope="col" class="text-right">Điểm TB</th>
+                  <th scope="col" class="text-right">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="lms-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <aside class="surface-card lms-aside stack-md">
+          <h3 class="panel-title">Kịch bản ứng dụng trên lớp</h3>
+          <ol class="scenario-list">
+            <li><strong>Trình chiếu 3D Slide:</strong> Kết hợp mô hình 3D, video và thí nghiệm ảo ngay trên bảng tương tác.</li>
+            <li><strong>Auto Tour dẫn dắt:</strong> Trình bày kiến thức theo hành trình thiết kế sẵn chuẩn GDPT 2018.</li>
+            <li><strong>Tự học cùng AI Mascot:</strong> Học sinh hỏi đáp trực tiếp, gợi ý bài tập theo năng lực cá nhân.</li>
+            <li><strong>Chấm điểm tức thì:</strong> Ngân hàng câu hỏi gắn liền mô hình giúp củng cố kiến thức cuối tiết.</li>
+          </ol>
+          <div class="lms-footer-note">
+            <span class="muted-xs">Lưu tự động trên trình duyệt</span>
+            <span class="status-ok">Đang hoạt động</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="container section-block">
+      <div class="section-head">
+        <div>
+          <h2>Gói nâng cấp Giáo viên &amp; Học sinh</h2>
+          <p class="section-sub">Linh hoạt theo tháng, hỗ trợ đầy đủ Web, iPad, Android và không gian XR.</p>
+        </div>
+        <div class="segmented" role="group" aria-label="Chọn đối tượng bảng giá">
+          <button type="button" id="price-teacher-btn" aria-pressed="true" class="seg-btn active">Gói Giáo viên</button>
+          <button type="button" id="price-student-btn" aria-pressed="false" class="seg-btn">Gói Học sinh</button>
+        </div>
+      </div>
+
+      <div id="pricing-grid" class="card-grid-4"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="brand-name">YooBook 3D · EduVerse Platform</div>
+        <p class="muted-xs mt-1">Nền tảng học liệu số 3D/XR &amp; thí nghiệm ảo dành cho giáo viên, học sinh và phụ huynh Việt Nam.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#studio-3d">Phòng học 3D</a>
+        <a href="#library">Kho học liệu</a>
+        <a href="#virtual-lab">Thí nghiệm ảo</a>
+        <a href="#teacher-lms">LMS Giáo viên</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Auth Modal -->
+  <dialog id="auth-dialog" closedby="any" aria-labelledby="auth-dialog-title">
+    <div class="dialog-body stack-md">
+      <div class="dialog-head">
+        <div>
+          <h1 id="auth-dialog-title" class="dialog-title">Bắt đầu cùng YooBook 3D</h1>
+          <p class="muted-xs mt-1">Trải nghiệm miễn phí kho mô hình 3D và quản lý lớp học LMS.</p>
+        </div>
+        <button type="button" data-close-dialog class="btn-close" aria-label="Đóng hộp thoại">✕</button>
+      </div>
+
+      <form id="auth-form" method="dialog" class="stack-sm">
+        <div class="field">
+          <label for="auth-role">Vai trò của bạn</label>
+          <select id="auth-role" class="input-field">
+            <option value="Giáo viên">Giáo viên</option>
+            <option value="Học sinh">Học sinh</option>
+            <option value="Phụ huynh">Phụ huynh</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="auth-email">Email</label>
+          <input id="auth-email" type="email" autocomplete="email" required placeholder="thayco@truonghoc.edu.vn" autofocus class="input-field" />
+        </div>
+        <div class="dialog-actions">
+          <button type="button" data-close-dialog class="btn btn-secondary">Hủy</button>
+          <button type="submit" value="confirm" class="btn btn-primary">Tiếp tục</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Assign Modal -->
+  <dialog id="assign-dialog" closedby="any" aria-labelledby="assign-dialog-title">
+    <div class="dialog-body stack-md">
+      <div class="dialog-head">
+        <div>
+          <h1 id="assign-dialog-title" class="dialog-title">Giao bài tập 3D mới</h1>
+          <p class="muted-xs mt-1">Bài tập sẽ hiển thị ngay trong bảng theo dõi LMS và tự động lưu.</p>
+        </div>
+        <button type="button" data-close-dialog class="btn-close" aria-label="Đóng hộp thoại">✕</button>
+      </div>
+
+      <form id="assign-form" method="dialog" class="stack-sm">
+        <div class="field">
+          <label for="assign-title">Tên bài học 3D</label>
+          <input id="assign-title" type="text" required placeholder="Vd: Khám phá cấu tạo Tế bào động vật" autofocus class="input-field" />
+        </div>
+        <div class="field-row-2">
+          <div class="field">
+            <label for="assign-class">Lớp học</label>
+            <input id="assign-class" type="text" required value="8A1" class="input-field" />
+          </div>
+          <div class="field">
+            <label for="assign-due">Hạn nộp</label>
+            <input id="assign-due" type="date" required value="2027-01-15" class="input-field" />
+          </div>
+        </div>
+        <div class="dialog-actions">
+          <button type="button" data-close-dialog class="btn btn-secondary">Hủy</button>
+          <button type="submit" value="save" class="btn btn-primary">Giao bài ngay</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
